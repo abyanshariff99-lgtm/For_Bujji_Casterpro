@@ -1,0 +1,1083 @@
+<!DOCTYPE html>  
+<html lang="en">  
+<head>  
+<meta charset="UTF-8">  
+<meta name="viewport" content="width=device-width, initial-scale=1.0">  
+<title>For you Bujji ❤️</title>  
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&family=Pacifico&display=swap" rel="stylesheet">  
+<style>  
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif;}  
+  
+body{  
+background: linear-gradient(135deg,#ff9eb5,#c94b7c);  
+min-height:100vh;  
+display:flex;  
+justify-content:center;  
+align-items:center;  
+animation: fadeBody 1.5s cubic-bezier(0.2, 0.8, 0.2, 1);  
+perspective:1000px;  
+overflow: hidden; 
+}  
+  
+@keyframes fadeBody{  
+from{opacity:0;transform:scale(1.05);}  
+to{opacity:1;transform:scale(1);}  
+}  
+  
+/* LOCK */  
+.lock-screen{  
+position:fixed;  
+width:100%;  
+height:100%;  
+display:flex;  
+justify-content:center;  
+align-items:center;  
+z-index:999;  
+background: linear-gradient(135deg,#ff9eb5,#c94b7c);
+transition: opacity 0.5s ease;
+}  
+  
+.lock-box{  
+width:90%;  
+background:rgba(255,255,255,0.25);  /* Removed blur for 120FPS */
+padding:25px;  
+border-radius:20px;  
+text-align:center;  
+color:white;  
+box-shadow:0 10px 30px rgba(0,0,0,0.2);  
+transform: translateZ(0);
+}  
+  
+.lock-box input{  
+width:100%;  
+padding:12px;  
+border:none;  
+border-radius:8px;  
+margin-top:10px;  
+outline: none;
+transition: box-shadow 0.3s ease;
+}  
+
+.lock-box input:focus {
+box-shadow: 0 0 15px rgba(255, 255, 255, 0.5);
+}
+  
+.lock-box button{  
+width:100%;  
+padding:12px;  
+margin-top:10px;  
+border:none;  
+border-radius:8px;  
+background:white;  
+transition: all 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);  
+cursor: pointer;
+}  
+  
+.lock-box button:active{  
+transform:scale(0.92);  
+}  
+
+/* OPTIMIZED BACKGROUND ANIMATIONS */
+.hearts-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+    contain: strict; 
+}
+
+.heart-float {
+    position: absolute;
+    bottom: -10%; 
+    color: #ff3366; 
+    -webkit-text-stroke: 1.5px white;
+    animation: floatUp linear forwards;
+    will-change: transform, opacity;
+    transform: translateZ(0); 
+    backface-visibility: hidden;
+}
+
+@keyframes floatUp {
+    0% { transform: translate3d(0, 0, 0) scale(0.8) rotate(-15deg); opacity: 0; }
+    10% { opacity: 1; }
+    80% { opacity: 1; }
+    100% { transform: translate3d(0, -110vh, 0) scale(1.2) rotate(15deg); opacity: 0; }
+}
+  
+/* MAIN CARD */  
+.container{  
+display:none;  
+width:92%;  
+max-width:420px;  
+padding:25px;  
+border-radius:30px;  
+color:white;  
+margin:auto;  
+position:relative;  
+overflow:hidden;  
+  
+background:rgba(255,255,255,0.2); /* Faked glass without heavy blur */
+box-shadow:  
+0 20px 60px rgba(0,0,0,0.3),  
+inset 0 0 25px rgba(255,255,255,0.2);  
+  
+transition:transform 0.2s ease, opacity 0.5s ease;  
+transform-style:preserve-3d;  
+will-change: transform; 
+transform: translate3d(0,0,0); 
+backface-visibility: hidden;
+animation: slideUp 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
+z-index: 1; 
+}  
+
+@keyframes slideUp{
+from{opacity:0; transform:translateY(30px) scale(0.95);}
+to{opacity:1; transform:translateY(0) scale(1);}
+}
+  
+/* 💡 LIGHT REFLECTION */  
+.container::after{  
+content:"";  
+position:absolute;  
+inset:0;  
+background:radial-gradient(circle at var(--x,50%) var(--y,50%), rgba(255,255,255,0.35), transparent 40%);  
+pointer-events:none;  
+}  
+  
+/* IMAGE BG */  
+.container::before{  
+content:"";  
+position:absolute;  
+inset:0;  
+background:  
+linear-gradient(rgba(255,182,193,0.3),rgba(201,75,124,0.4)),  
+url("https://drive.google.com/thumbnail?id=1pchHJ7eaA1ot1pi1zulTvQTjRCfPJvvF&sz=w1000")  
+center/cover no-repeat;  
+opacity:0.9;  
+z-index:0;  
+}  
+  
+.container *{  
+position:relative;  
+z-index:1;  
+}  
+  
+header{  
+display:flex;  
+justify-content:center;  
+font-size:12px;  
+margin-bottom:30px;  
+}  
+  
+/* NAV */
+nav{  
+display:flex;  
+gap:12px; 
+flex-wrap: wrap;
+justify-content: center;
+}  
+
+nav a {
+cursor: pointer;
+padding: 10px 16px;
+border-radius: 20px;
+color: white;
+font-weight: 600;
+background: rgba(255, 255, 255, 0.25);
+border: 1px solid rgba(255, 255, 255, 0.5);
+text-shadow: 1px 2px 3px rgba(0,0,0,0.6);
+box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35), 
+           inset 2px 2px 5px rgba(255, 255, 255, 0.6);
+transition: all 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+nav a:active {
+box-shadow: inset 4px 4px 10px rgba(0, 0, 0, 0.3), 
+            inset -4px -4px 10px rgba(255, 255, 255, 0.1);
+transform: scale(0.92);
+color: #ffd1dc;
+}
+  
+.hero{text-align:center;}  
+  
+.hero h1{  
+font-family:'Pacifico';  
+font-size:32px;  
+margin-bottom:12px;  
+text-shadow: 2px 4px 6px rgba(0,0,0,0.5), 0 0 20px rgba(255,255,255,0.7);  
+}  
+  
+.subtitle{  
+font-size:14px;  
+margin-bottom:35px;  
+text-shadow: 1px 2px 4px rgba(0,0,0,0.6);
+}  
+  
+/* MAIN BUTTON */  
+.main-btn{  
+width:100%;  
+padding:16px;  
+border-radius:20px;  
+border: 1px solid rgba(255, 255, 255, 0.4);  
+background: rgba(255, 255, 255, 0.25); 
+color: white;
+font-weight: 600;
+font-size: 15px;
+text-shadow: 1px 2px 3px rgba(0,0,0,0.6);
+box-shadow: 6px 6px 15px rgba(0, 0, 0, 0.2), 
+           -6px -6px 15px rgba(255, 255, 255, 0.15),
+           inset 2px 2px 5px rgba(255, 255, 255, 0.5);
+cursor: pointer;
+outline: none;
+position: relative;
+}  
+
+@keyframes bubbleClick {
+    0% { transform: scale(1); }
+    30% { transform: scaleX(1.15) scaleY(0.85); }
+    50% { transform: scaleX(0.85) scaleY(1.15); }
+    75% { transform: scaleX(1.05) scaleY(0.95); }
+    100% { transform: scale(1); }
+}
+.bubble-anim {
+    animation: bubbleClick 0.5s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+/* SECRET VOICE NOTE BUTTON */
+.secret-btn {
+    margin-top: 25px;
+    background: none;
+    border: none;
+    color: rgba(255, 255, 255, 0.6);
+    font-family: 'Poppins', sans-serif;
+    font-size: 13px;
+    font-weight: 400;
+    cursor: pointer;
+    animation: secretPulse 2.5s infinite alternate;
+    transition: all 0.3s ease;
+    outline: none;
+    will-change: opacity, text-shadow;
+}
+
+.secret-btn:active {
+    transform: scale(0.9);
+    color: white;
+}
+
+@keyframes secretPulse {
+    from { opacity: 0.6; text-shadow: 0 0 2px rgba(255,255,255,0.2); }
+    to { opacity: 1; text-shadow: 0 0 10px rgba(255,255,255,0.8), 0 0 20px #ff9eb5; }
+}
+  
+/* MODAL */  
+.modal{  
+position:fixed;  
+top:0;  
+left:0;  
+width:100%;  
+height:100%;  
+display:none;  
+justify-content:center;  
+align-items:center;  
+background:rgba(0,0,0,0.85); /* Darker to remove blur need */  
+z-index:1000;  
+animation: fadeInModal 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);  
+transform: translateZ(0);
+}  
+  
+@keyframes fadeInModal{  
+from{opacity:0;}  
+to{opacity:1;}  
+}  
+  
+/* BOX - 120FPS SCROLLING FIX */  
+.box{  
+width:90%;  
+max-height:80vh;  
+overflow-y:auto;  
+padding:20px;  
+border-radius:25px;  
+color:white;  
+position:relative;  
+background: rgba(40, 40, 40, 0.95); /* Solid for 0 lag */
+animation: pop 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.1);  
+box-shadow:0 15px 50px rgba(0,0,0,0.5);  
+-webkit-overflow-scrolling: touch; /* Forces butter-smooth scrolling */
+overscroll-behavior: contain;
+transform: translateZ(0);
+will-change: transform;
+}  
+  
+@keyframes pop{  
+from{transform:scale(0.85) translateZ(0);opacity:0;}  
+to{transform:scale(1) translateZ(0);opacity:1;}  
+}  
+
+/* WHY CASTER PRO BG */  
+#messageModal .box::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: url("https://drive.google.com/thumbnail?id=1vtlFLv1bhfwrSnfytfTCB3fjWy3nUpzb&sz=w1000") center/60% no-repeat;
+    opacity: 0.6; 
+    z-index: 0;
+    border-radius: 25px;
+    pointer-events: none;
+}
+#messageModal .box {  
+    background: rgba(0, 0, 0, 0.7); 
+    animation: pop 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.1), msgBoxGlow 2.5s ease-in-out infinite alternate;
+    z-index: 1;
+    overflow-y: auto; 
+    padding: 0; 
+}
+
+/* NEW SECRET MESSAGE BG */
+#secretModal .box::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: url("https://drive.google.com/thumbnail?id=1jOAqCoC4KqSVkcKZxiItrVirj0jk5R_j&sz=w1000") center/cover no-repeat;
+    opacity: 0.6; 
+    z-index: 0;
+    border-radius: 25px;
+    pointer-events: none;
+}
+#secretModal .box {  
+    background: rgba(0, 0, 0, 0.7); 
+    animation: pop 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.1), msgBoxGlow 2.5s ease-in-out infinite alternate;
+    z-index: 1;
+    overflow-y: auto; 
+    padding: 0; 
+}
+
+#textContent, .secret-text-content {
+    text-shadow: 1px 1px 3px rgba(0,0,0,0.8);
+    font-size: 15px;
+}
+
+@keyframes msgBoxGlow {
+    from { box-shadow: 0 15px 50px rgba(0,0,0,0.5), 0 0 10px rgba(255, 158, 181, 0.3); }
+    to { box-shadow: 0 15px 50px rgba(0,0,0,0.5), 0 0 20px rgba(255, 158, 181, 0.6); } 
+}
+  
+/* SPOTIFY MODAL */  
+#spotifyModal .box{  
+    background: rgba(40,40,40,0.95); 
+}  
+
+/* DOLBY MODAL */
+#dolbyModal .box {
+    background: rgba(40,40,40,0.95); 
+}
+
+/* GUIDE MODAL */
+#guideModal .box {
+    background: rgba(40,40,40,0.95);
+    text-align: left;
+}
+  
+/* PRICE */  
+#priceModal .box{  
+background: rgba(40,40,40,0.95);  
+}  
+  
+.close{  
+float:right;  
+cursor:pointer;  
+font-size:18px;  
+transition: transform 0.3s ease;
+position: absolute;
+top: 20px;
+right: 20px;
+z-index: 10;
+text-shadow: 1px 1px 3px rgba(0,0,0,0.6);
+}
+
+.close:active {
+transform: scale(0.8) rotate(15deg);
+}
+  
+.qr{  
+width:180px;  
+display:block;  
+margin:20px auto;  
+}  
+  
+.translate-btn{  
+margin-bottom:10px;  
+padding:6px 12px;  
+border:none;  
+background:#ff6b81;  
+color:white;  
+border-radius:6px;  
+transition: all 0.3s ease;
+cursor: pointer;
+text-shadow: 1px 1px 2px rgba(0,0,0,0.3);
+}
+
+.translate-btn:active {
+transform: scale(0.92);
+}
+
+/* =========================================
+   CINEMATIC MUSIC PLAYER UI WITH 3D EFFECT
+   ========================================= */
+#musicPlayerModal .box {
+    background: linear-gradient(135deg, rgba(40,40,40,0.95), rgba(20,20,20,0.95));
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    box-shadow: 0 20px 50px rgba(0,0,0,0.5), inset 0 0 20px rgba(255,255,255,0.1);
+    text-align: center;
+    padding: 30px 20px;
+}
+
+/* PERFECTED 3D VINYL IMAGE WITH NEW REQUESTED PHOTO */
+.player-art {
+    width: 140px;
+    height: 140px;
+    border-radius: 50%;
+    margin: 0 auto 20px auto;
+    background: url("https://drive.google.com/thumbnail?id=1ABpuPWcokaSCVnBk-2xwoaJpwYtO9Si0&sz=w500") center center/cover no-repeat;
+    box-shadow: 
+        0 15px 25px rgba(0,0,0,0.6), 
+        inset 0 0 0 4px rgba(255,255,255,0.2), 
+        inset 0 0 15px rgba(0,0,0,0.8),
+        0 0 20px rgba(255, 158, 181, 0.4);
+    border: 2px solid rgba(255,255,255,0.5);
+    animation: spinArt 10s linear infinite;
+    position: relative;
+    will-change: transform; 
+}
+
+/* 3D Vinyl Center Hole */
+.player-art::before {
+    content: "";
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    width: 15px; height: 15px;
+    background: rgba(255,255,255,0.9);
+    border-radius: 50%;
+    box-shadow: inset 0 3px 6px rgba(0,0,0,0.6);
+    border: 1px solid #555;
+}
+
+@keyframes spinArt {
+    from { transform: rotate(0deg) translateZ(0); }
+    to { transform: rotate(360deg) translateZ(0); }
+}
+
+.player-title {
+    font-family: 'Pacifico', cursive;
+    font-size: 24px;
+    margin-bottom: 5px;
+    text-shadow: 2px 2px 5px rgba(0,0,0,0.5), 0 0 10px rgba(255,255,255,0.5);
+}
+
+.lyrics-container {
+    background: rgba(0,0,0,0.2);
+    border-radius: 15px;
+    padding: 15px;
+    height: 100px;
+    overflow-y: auto;
+    font-size: 13px;
+    color: rgba(255,255,255,0.9);
+    border: 1px solid rgba(255,255,255,0.1);
+    box-shadow: inset 0 0 15px rgba(0,0,0,0.4);
+    line-height: 1.8;
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.6);
+    -webkit-overflow-scrolling: touch;
+}
+
+/* =========================================
+   REVIEW FEATURE STYLES 
+   ========================================= */
+.glowing-quote {
+    margin-top: 25px;
+    font-family: 'Pacifico', cursive;
+    font-size: 16px;
+    color: #fff;
+    text-shadow: 1px 2px 4px rgba(0, 0, 0, 0.6), 0 0 10px #ff9eb5, 0 0 20px #c94b7c;
+    animation: textGlow 2.5s ease-in-out infinite alternate;
+    transform: translateZ(0); 
+    will-change: text-shadow;
+}
+
+@keyframes textGlow {
+    from { text-shadow: 1px 2px 4px rgba(0,0,0,0.6), 0 0 5px #ff9eb5, 0 0 10px #c94b7c; }
+    to { text-shadow: 1px 2px 4px rgba(0,0,0,0.6), 0 0 15px #ff9eb5, 0 0 25px #c94b7c; }
+}
+
+.premium-btn {
+    margin-top: 12px;
+    padding: 12px 24px;
+    border-radius: 25px;
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.2), rgba(255, 255, 255, 0.05));
+    color: white;
+    font-weight: 600;
+    font-size: 15px;
+    cursor: pointer;
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3), inset 0 0 10px rgba(255, 255, 255, 0.2);
+    transition: all 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+    position: relative;
+    overflow: hidden;
+    text-shadow: 1px 1px 3px rgba(0,0,0,0.5);
+}
+
+.premium-btn::before {
+    content: '';
+    position: absolute;
+    top: 0; left: -100%;
+    width: 50%; height: 100%;
+    background: linear-gradient(to right, transparent, rgba(255,255,255,0.6), transparent);
+    transform: skewX(-25deg);
+    animation: buttonShine 3s infinite;
+}
+
+@keyframes buttonShine {
+    0% { left: -100%; }
+    20% { left: 200%; }
+    100% { left: 200%; }
+}
+
+.premium-btn:active {
+    transform: scale(0.92);
+    box-shadow: 0 4px 15px 0 rgba(0, 0, 0, 0.2), inset 0 0 5px rgba(255, 255, 255, 0.1);
+}
+
+#reviewModal .box {
+    background: rgba(40,40,40,0.95); 
+    text-align: left;
+}
+
+#reviewInnerContent {
+    transition: opacity 0.4s ease, transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.review-title {
+    font-size: 18px;
+    margin-bottom: 15px;
+    font-weight: 600;
+    text-align: center;
+    text-shadow: 1px 1px 3px rgba(0,0,0,0.6);
+}
+
+.review-options {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 15px;
+}
+
+.review-options label {
+    background: rgba(255, 255, 255, 0.15);
+    padding: 10px 15px;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+    font-size: 14px;
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.4);
+}
+
+.review-options label:active {
+    background: rgba(255, 255, 255, 0.35);
+    transform: scale(0.97);
+}
+
+.review-input {
+    width: 100%;
+    padding: 12px;
+    border: none;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.85);
+    color: #333;
+    margin-bottom: 15px;
+    outline: none;
+    font-size: 14px;
+    transition: box-shadow 0.3s ease;
+}
+
+.review-input:focus {
+    box-shadow: 0 0 12px rgba(255, 255, 255, 0.6);
+}
+
+.review-footer-text {
+    font-size: 11px;
+    text-align: center;
+    color: rgba(255, 255, 255, 0.8);
+    margin-bottom: 15px;
+    font-style: italic;
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.5);
+}
+
+.submit-review-btn {
+    width: 100%;
+    padding: 12px;
+    border: none;
+    border-radius: 10px;
+    background: #ff6b81;
+    color: white;
+    font-weight: 600;
+    transition: all 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+    box-shadow: 0 5px 15px rgba(255, 107, 129, 0.4);
+    font-size: 15px;
+    cursor: pointer;
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.3);
+}
+
+.submit-review-btn:active {
+    transform: scale(0.92);
+    box-shadow: 0 2px 8px rgba(255, 107, 129, 0.3);
+}
+
+.thank-you-msg {
+    font-family: 'Pacifico', cursive;
+    font-size: 28px;
+    text-align: center;
+    padding: 30px 0;
+    color: white;
+    text-shadow: 2px 2px 5px rgba(0,0,0,0.5);
+    animation: smoothPop 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.1) forwards;
+}
+
+@keyframes smoothPop {
+    0% { transform: scale(0.8) translateZ(0); opacity: 0; }
+    100% { transform: scale(1) translateZ(0); opacity: 1; }
+}
+</style>  </head>  <body>  
+
+<div class="hearts-container" id="heartsContainer"></div>
+
+<div class="lock-screen" id="lockScreen">  
+<div class="lock-box">  
+<h2>Enter Password ❤️</h2>  
+<input type="password" id="password" inputmode="numeric">  
+<button onclick="checkPassword()">Unlock</button>  
+<p id="error" style="display:none; transition: opacity 0.3s ease;">Wrong password 💔</p>  
+</div>  
+</div>  <div class="container" id="mainContent">  <header>  
+<nav>  
+<a onclick="openMusicPlayer()">Music</a>  
+<a onclick="openMessage()">Why Caster Pro?</a>  
+<a onclick="openPrice()">Price</a>
+<a onclick="openSecret()">Secret 💌</a>
+<a onclick="openDolby()">Dolby Atmos</a>
+<a onclick="openGuide()">Simple Guide</a>
+</nav>  
+</header>  <div class="hero">  
+<h1>For you Bujji <3</h1>  <p class="subtitle">  
+I chose this so every song you hear feels a little more like me  
+</p>  <button class="main-btn" id="bubbleBtn" onclick="openSpotifyAndBubble()">What Bujjoda listens</button>
+
+<div class="review-section">
+    <p class="glowing-quote">"Only your review matters… to Bujjoda"</p>
+    <button class="premium-btn" onclick="openReview()">Review ivvandi</button>
+</div>
+
+<button class="secret-btn" id="secretBtn" onclick="toggleSecretVoice()">Play Secret 🎙️</button>
+<audio id="secretAudio" src="https://docs.google.com/uc?export=open&id=1N3dbkA881iUes7tHdAcP0J39RNy6Od_5" preload="none"></audio>
+
+</div>  </div>  
+
+<div class="modal" id="messageModal">  
+<div class="box">  
+<span class="close" onclick="closeMessage()">❌</span>  
+<div style="padding: 20px; position: relative; z-index: 2;">
+<button class="translate-btn" onclick="toggleLang()">Translate 🌐</button>  
+<p id="textContent"></p>  
+</div>
+</div>  
+</div>  
+
+<div class="modal" id="secretModal">  
+<div class="box">  
+<span class="close" onclick="closeSecret()">❌</span>  
+<div class="secret-text-content" style="padding: 20px; position: relative; z-index: 2; text-align: center; line-height: 1.6;">
+I didn’t give you those earphones just to hear songs… 🎧<br><br>
+I gave them so my presence could stay with you… even in my absence. 🤍<br><br>
+So when you close your eyes and let the music play… 🌙<br>
+it’s not just melodies… it’s a part of my heart reaching you. ❤️<br><br>
+Every note… every beat… carries something I could never fully say in words. ✨<br><br>
+Because the way I love you isn’t loud… it’s intimate… close… almost like a whisper. 💭<br><br>
+The kind of love that stays near you… even when I’m not there… 🫶<br>
+the kind you don’t just hear… but feel… deep inside you. 💫
+</div>
+</div>  
+</div>  
+
+<div class="modal" id="dolbyModal">  
+<div class="box">  
+<span class="close" onclick="closeDolby()">❌</span>  
+<div style="padding: 20px; position: relative; z-index: 2; text-align: center; line-height: 1.6; text-shadow: 1px 1px 2px rgba(0,0,0,0.5);">
+This is Dolby Atmos—not just sound, but a space around you.<br><br>
+It feels like music is moving… in front of you, behind you, all around you… not just playing, but surrounding you.<br><br>
+Listen carefully… the small details, the soft echoes—you’ll feel things you never noticed before.<br><br>
+That’s why your bujjoda wanted you to hear this…<br>
+so you don’t just listen… you feel it 🥰🎧<br><br>
+<a href="https://drive.google.com/file/d/1faQ0aG7Djcu3tpyVoJQKoUOByTjiYNGx/view?usp=drivesdk" target="_blank" class="premium-btn" style="display: inline-block; margin-top: 15px; text-decoration: none;">Watch Video in Drive 🎬</a>
+</div>
+</div>  
+</div>  
+
+<div class="modal" id="guideModal">  
+<div class="box">  
+<span class="close" onclick="closeGuide()">❌</span>  
+<div style="padding: 20px; position: relative; z-index: 2;">
+    <h3 class="review-title">🎧 KZ Caster Pro — Simple Guide</h3>
+    <img src="https://drive.google.com/thumbnail?id=14HEP7NU0t74LU2GAXEDPtuovjTGxBtT0&sz=w1000" style="width: 100%; border-radius: 12px; margin-bottom: 15px; box-shadow: 0 5px 15px rgba(0,0,0,0.3);" />
+    <div style="text-align: left; line-height: 1.6; font-size: 14px; text-shadow: 1px 1px 2px rgba(0,0,0,0.5);">
+        <p><b>🔌 1. Connect Wire</b><br>
+        - Find L (left) and R (right) on cable<br>
+        - Match with earphones (L to L, R to R)<br>
+        - Insert pins straight<br>
+        - Push gently until tight</p>
+        <br>
+        <p><b>👂 2. Wear Properly</b><br>
+        - Put cable over your ear<br>
+        - Insert earphone slightly angled<br>
+        - Push inside<br>
+        - Twist a little to fit</p>
+        <br>
+        <p><b>🎵 3. Use</b><br>
+        - Plug into phone<br>
+        - Play music<br>
+        - Start low volume<br>
+        - Increase slowly</p>
+        <br>
+        <p><b>🔊 4. Better Sound</b><br>
+        - Use correct ear tip size<br>
+        - If loose → change size<br>
+        - Tight fit = good bass</p>
+        <br>
+        <p><b>🎤 5. Mic</b><br>
+        - Mic is on right side<br>
+        - Keep it near chest</p>
+        <br>
+        <p><b>⚠️ Remember</b><br>
+        - Don’t force pins<br>
+        - Don’t wear straight down<br>
+        - Don’t use loose fit</p>
+    </div>
+
+    <button class="premium-btn" onclick="toggleImportantMsg()" style="margin-top: 20px; width: 100%;">IMPORTANT BUTTON ⚠️</button>
+    
+    <div id="importantMsgDiv" style="display: none; margin-top: 20px; text-align: left; font-size: 14px; line-height: 1.6; text-shadow: 1px 1px 2px rgba(0,0,0,0.5); padding: 15px; background: rgba(0,0,0,0.3); border-radius: 15px; border: 1px solid rgba(255,255,255,0.2);">
+        <img src="https://drive.google.com/thumbnail?id=1k4Gu9yw-ITSX4iE2eUD2qJal4g3h3GAC&sz=w1000" style="width: 100%; border-radius: 12px; margin-bottom: 15px; box-shadow: 0 5px 15px rgba(0,0,0,0.3);" />
+        Hey… one small thing I wanted to tell you, not to control you or anything, just because your bujjoda cares about you a little too much 🤍✨<br><br>
+        When you share your earbuds with others… I know it feels normal, but it’s not really clean, love 😕🎧<br>
+        Earwax carries bacteria, and I just don’t want even a small chance of you getting any infection or discomfort 🥺<br><br>
+        You know na… you matter to your bujjoda in a way where even small things about you make me think twice 💭❤️<br>
+        So if you can, try not to share them… keep them just yours, like something personal 💫<br><br>
+        I’m not forcing you… just saying this softly because your health, your comfort… it matters to your bujjoda more than anything 🤍
+    </div>
+</div>
+</div>  
+</div>  
+
+<div class="modal" id="priceModal">  
+<div class="box" style="text-align:center;">  
+<span class="close" onclick="closePrice()">❌</span>  
+<p style="font-size:18px; padding: 20px; text-shadow: 1px 1px 3px rgba(0,0,0,0.6);">Price endhuku ahh 🤨</p>  
+</div>  
+</div>  
+
+<div class="modal" id="spotifyModal">  
+<div class="box" style="text-align:center;">  
+<span class="close" onclick="closeSpotify()">❌</span>  <h3 style="padding-top:10px; text-shadow: 1px 1px 3px rgba(0,0,0,0.6);">E QR SCAN CHEY BUJJI ❤️</h3>  <img class="qr"  
+src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=https://open.spotify.com/" />
+
+<p style="padding-bottom:10px;">  
+<a href="https://open.spotify.com/playlist/7IMKJ5dWZfLt97KCxoqOP7?si=26a14b73ce724b4e" target="_blank" style="color:white; text-shadow: 1px 1px 3px rgba(0,0,0,0.6);">  
+Open Playlist 🎧  
+</a>  
+</p>  
+</div>  
+</div>  
+
+<div class="modal" id="reviewModal">
+    <div class="box" style="padding: 20px;">
+        <span class="close" onclick="closeReview()">❌</span>
+        <div id="reviewInnerContent">
+            <h3 class="review-title">Ela vundhi Bujji, Earphones?</h3>
+            <div class="review-options">
+                <label><input type="radio" name="reviewChoice" value="Baghundhi"> A) Baghundhi</label>
+                <label><input type="radio" name="reviewChoice" value="Bagoledhu"> B) Bagoledhu</label>
+                <label><input type="radio" name="reviewChoice" value="Average"> C) Average</label>
+            </div>
+            <input type="text" id="customReviewText" class="review-input" placeholder="D) Custom input (type here...)">
+            <p class="review-footer-text">Don't Forget to give review to bujjoda</p>
+            <button id="submitBtn" class="submit-review-btn" onclick="submitReview()">Submit ❤️</button>
+        </div>
+    </div>
+</div>
+
+<div class="modal" id="musicPlayerModal">
+    <div class="box">
+        <span class="close" onclick="closeMusicPlayer()">❌</span>
+        <div style="padding: 10px;">
+            <div class="player-art" id="playerArt"></div>
+            <h2 class="player-title">Bujjoda's Playlist 🎧</h2>
+            <p style="font-size: 12px; opacity: 0.8; margin-bottom: 10px; text-shadow: 1px 1px 2px rgba(0,0,0,0.5);">Playing for you...</p>
+            
+            <iframe data-testid="embed-iframe" style="border-radius:12px; margin-bottom: 20px;" src="https://open.spotify.com/embed/playlist/7IMKJ5dWZfLt97KCxoqOP7?utm_source=generator" width="100%" height="352" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+
+            <div class="lyrics-container">
+                <i>🎵 "Every time I hear this song...<br>
+                I think of you, Bujji...<br>
+                Close your eyes and just feel the music...<br>
+                I'm right here with you." 🎵</i>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>  
+// 🔥 HEARTS GENERATION LOGIC (OPTIMIZED FOR ZERO LAG) 🔥
+function createHearts() {
+    const container = document.getElementById('heartsContainer');
+    setInterval(() => {
+        // STRICT LIMIT: Max 6 hearts to ensure 120fps on low-end RAM
+        if(container.children.length > 6) return; 
+
+        const heart = document.createElement('div');
+        heart.classList.add('heart-float');
+        heart.innerHTML = '❤️';
+        
+        heart.style.left = Math.random() * 100 + 'vw';
+        heart.style.animationDuration = Math.random() * 4 + 6 + 's'; 
+        heart.style.fontSize = Math.random() * 15 + 15 + 'px'; 
+
+        container.appendChild(heart);
+
+        setTimeout(() => {
+            heart.remove();
+        }, 10000);
+    }, 1200); 
+}
+createHearts();
+
+// 🔥 PARALLAX TOUCH EFFECT (GPU OPTIMIZED) 🔥
+const card = document.querySelector(".container");  
+let ticking = false;
+  
+document.addEventListener("touchmove",(e)=>{  
+    if(!ticking) {
+        window.requestAnimationFrame(() => {
+            const x = e.touches[0].clientX / window.innerWidth;  
+            const y = e.touches[0].clientY / window.innerHeight;  
+            card.style.transform = `rotateX(${(0.5-y)*10}deg) rotateY(${(x-0.5)*10}deg) translateZ(0)`;  
+            card.style.setProperty("--x", x*100+"%");  
+            card.style.setProperty("--y", y*100+"%");  
+            ticking = false;
+        });
+        ticking = true;
+    }
+}, {passive: true});  
+  
+document.addEventListener("touchend",()=>{  
+    card.style.transform = "rotateX(0) rotateY(0) translateZ(0)";  
+});  
+  
+// ORIGINAL LOGIC (UNCHANGED)  
+function checkPassword(){  
+if(password.value==="7929"){  
+    lockScreen.style.opacity = "0";
+    setTimeout(() => {
+        lockScreen.style.display="none";  
+        mainContent.style.display="block";
+    }, 500);
+}else{  
+    error.style.display="block";  
+    error.style.opacity="1";
+}  
+}  
+  
+function openMessage(){  
+messageModal.style.display="flex";  
+setEnglish();  
+}  
+function closeMessage(){messageModal.style.display="none";}  
+
+// NEW SECRET MODAL LOGIC
+function openSecret(){ secretModal.style.display="flex"; }
+function closeSecret(){ secretModal.style.display="none"; }
+  
+function openPrice(){priceModal.style.display="flex";}  
+function closePrice(){priceModal.style.display="none";}  
+
+// NEW DOLBY MODAL LOGIC (BUTTON INSTEAD OF IFRAME - DEAD CODE REMOVED)
+function openDolby(){ dolbyModal.style.display="flex"; }
+function closeDolby(){ dolbyModal.style.display="none"; }
+
+// NEW GUIDE MODAL LOGIC
+function openGuide(){ guideModal.style.display="flex"; }
+function closeGuide(){ 
+    guideModal.style.display="none"; 
+    document.getElementById("importantMsgDiv").style.display = "none"; // Hide important message when closed
+}
+function toggleImportantMsg() {
+    const msgDiv = document.getElementById("importantMsgDiv");
+    if (msgDiv.style.display === "none") {
+        msgDiv.style.display = "block";
+        setTimeout(() => msgDiv.scrollIntoView({ behavior: 'smooth' }), 100);
+    } else {
+        msgDiv.style.display = "none";
+    }
+}
+
+// BUBBLE ANIMATION + OPEN SPOTIFY
+function openSpotifyAndBubble() {
+    const btn = document.getElementById("bubbleBtn");
+    btn.classList.remove("bubble-anim");
+    void btn.offsetWidth;
+    btn.classList.add("bubble-anim");
+    setTimeout(() => {
+        spotifyModal.style.display="flex";
+    }, 200);
+}
+
+function closeSpotify(){spotifyModal.style.display="none";}  
+  
+const englishText = `I didn’t choose these just for sound… I chose them for how they make you feel 🤍<br><br>  
+When you listen, the vocals feel so close… like someone is singing just for you, softly… gently.<br><br>  
+Nothing is harsh, nothing is loud… everything feels calm, warm… like a quiet moment you don’t want to end.<br><br>  
+The bass isn’t heavy or distracting… it just sits in the background, holding the song together… like a heartbeat you don’t notice, but you feel.<br><br>  
+Every little detail feels clear… but still soft… like the music is wrapping around you instead of hitting you.<br><br>  
+And I tuned it in a way that feels peaceful and emotional… something that matches your vibe… something that feels like you.<br><br>  
+I wanted you to hear songs the way I feel them… deep, soft, and real.<br><br>  
+Because when you listen… I want you to feel comfort, not noise…<br>  
+I want it to feel like a hug… even when I’m not there.<br><br>  
+that’s why your bujjoda choose this caster pro`;  
+  
+const teluguText = `Nenu ee earphones ni sound kosam matrame choose cheyyaledu… nuvvu feel ayye vidhanam kosam choose chesanu 🤍<br><br>  
+Nuvvu vini appudu… vocals chala daggara ga untayi… evaro nee kosam matrame mellaga paadutunnaru ani anipistundi.<br><br>  
+Yemi harsh ga undadu… yemi loud ga undadu… anni calm ga, warm ga untayi… oka silent moment la… vadilali anipinchani feeling la.<br><br>  
+Bass kuda heavy ga disturb cheyyadu… just background lo untu song ni hold chestundi… oka heartbeat la… manam feel chestam kani notice cheyyam.<br><br>  
+Prathi small detail clear ga vinipistundi… kani soft ga… music ninnu hit cheyyadu… ninnu surround chestundi.<br><br>  
+Nenu konchem tune kuda chesanu… peaceful ga, emotional ga undela… nee vibe ki match ayye vidhanam lo… ninnu gurthu chese la.<br><br>  
+Nuvvu songs vini appudu… nenu ela feel avuthano ala nuvvu kuda feel avvali ani anukunnanu… deep ga, soft ga, real ga.<br><br>  
+Nenu leka unna time lo kuda… adi oka hug la feel avvali ani korukunna… noise kaadu… comfort ga undali ani.<br><br>  
+that’s why your bujjoda choose this caster pro`;  
+  
+let isTelugu=false;  
+function setEnglish(){
+    textContent.style.opacity = 0;
+    setTimeout(() => { textContent.innerHTML=englishText; textContent.style.opacity = 1; textContent.style.transition = "opacity 0.3s ease"; }, 150);
+}  
+function setTelugu(){
+    textContent.style.opacity = 0;
+    setTimeout(() => { textContent.innerHTML=teluguText; textContent.style.opacity = 1; textContent.style.transition = "opacity 0.3s ease"; }, 150);
+}  
+function toggleLang(){isTelugu=!isTelugu;isTelugu?setTelugu():setEnglish();}  
+
+// =========================================
+// NEW REVIEW FEATURE LOGIC
+// =========================================
+const reviewModal = document.getElementById("reviewModal");
+
+function openReview(){
+    reviewModal.style.display = "flex";
+}
+
+function closeReview(){
+    reviewModal.style.display = "none";
+}
+
+function submitReview(){
+    const btn = document.getElementById("submitBtn");
+    btn.innerHTML = "Sending... 💌";
+    btn.disabled = true;
+
+    let selectedOption = "None selected";
+    const radios = document.getElementsByName('reviewChoice');
+    for (let i = 0; i < radios.length; i++) {
+        if (radios[i].checked) {
+            selectedOption = radios[i].value;
+            break;
+        }
+    }
+
+    const customText = document.getElementById("customReviewText").value || "No text typed";
+
+    fetch("https://formspree.io/f/xykblnpg", {
+        method: "POST",
+        headers: {
+            'Accept': 'application/json',
+            'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({
+            "Earphones_Rating": selectedOption,
+            "Bujji_Message": customText
+        })
+    }).then(response => {
+        const reviewContent = document.getElementById("reviewInnerContent");
+        reviewContent.style.opacity = "0";
+        reviewContent.style.transform = "scale(0.95)";
+        
+        setTimeout(() => {
+            reviewContent.innerHTML = `<h2 class="thank-you-msg">Thank you Bujji ❤️</h2>`;
+            reviewContent.style.opacity = "1";
+            reviewContent.style.transform = "scale(1)";
+            
+            setTimeout(() => {
+                closeReview();
+            }, 2800);
+        }, 400); 
+    }).catch(error => {
+        alert("Oops! Something went wrong.");
+        btn.innerHTML = "Submit ❤️";
+        btn.disabled = false;
+    });
+}
+
+// =========================================
+// MUSIC PLAYER LOGIC (UPDATED FOR IFRAME)
+// =========================================
+const musicPlayerModal = document.getElementById("musicPlayerModal");
+
+function openMusicPlayer() {
+    musicPlayerModal.style.display = "flex";
+}
+
+function closeMusicPlayer() {
+    musicPlayerModal.style.display = "none";
+    const iframe = document.querySelector('#musicPlayerModal iframe');
+    if (iframe) {
+        iframe.src = iframe.src; 
+    }
+}
+
+// =========================================
+// SECRET VOICE NOTE LOGIC
+// =========================================
+const secretAudio = document.getElementById("secretAudio");
+const secretBtn = document.getElementById("secretBtn");
+let isSecretPlaying = false;
+
+function toggleSecretVoice() {
+    if (isSecretPlaying) {
+        secretAudio.pause();
+        secretBtn.innerHTML = "Play Secret 🎙️";
+    } else {
+        secretAudio.play().catch(e => {
+            console.log("Audio play prevented");
+            alert("Oops! Google Drive might be blocking the audio file. Make sure the link is set to 'Anyone with the link can view'!");
+        });
+        secretBtn.innerHTML = "Listening... 💖";
+    }
+    isSecretPlaying = !isSecretPlaying;
+}
+
+secretAudio.onended = function() {
+    isSecretPlaying = false;
+    secretBtn.innerHTML = "Play Secret 🎙️";
+};
+
+</script>  
+</body>  
+</html>
